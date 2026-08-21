@@ -1,0 +1,134 @@
+/* Randomizer — Gacha Món Ăn, phong cách Wabi-Sabi Zen.
+   Hiệu ứng "nổ lấp lánh" cũ được thay bằng gợn sóng đồng tâm + một chiếc lá rơi. */
+
+.gacha-title { font-family: var(--font-serif); font-weight: 600; font-style: italic; font-size: 22px; color: var(--oak); margin: 0; }
+.gacha-subtitle { text-align: center; color: var(--pebble); font-size: 14px; margin-bottom: 20px; }
+
+/* ===== CARD STAGE ===== */
+.card-stage {
+  position: relative;
+  width: 250px; height: 380px;
+  margin: 30px auto 0;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.card-shadow {
+  position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%);
+  width: 160px; height: 22px;
+  background: rgba(var(--shadow-rgb), 0.2); border-radius: 50%; filter: blur(2px);
+  transition: width var(--dur-slow) var(--ease-settle), background var(--dur-slow) var(--ease-settle);
+}
+.card-shadow.revealed { width: 210px; background: rgba(var(--shadow-rgb), 0.15); }
+
+/* Gợn sóng đồng tâm khi rút lá */
+.ripple-container { position: absolute; width: 0; height: 0; pointer-events: none; }
+.ripple {
+  position: absolute; top: 50%; left: 50%;
+  width: 40px; height: 40px; margin: -20px 0 0 -20px;
+  border: 1.5px solid var(--matcha); border-radius: 50%; opacity: 0;
+}
+@keyframes rippleExpand { 0% { opacity: 0.55; transform: scale(0.3); } 100% { opacity: 0; transform: scale(6.5); } }
+.ripple.animate { animation: rippleExpand 1.7s var(--ease-zen) forwards; }
+
+/* Một chiếc lá rơi xuống trước khi lật */
+.leaf-container { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.leaf {
+  position: absolute; top: -20px; left: 50%;
+  width: 20px; height: 20px; margin-left: -10px;
+  background: var(--matcha); border-radius: 0 70% 0 70%; opacity: 0;
+}
+@keyframes leafFall {
+  0% { opacity: 0; transform: translate(0, -40px) rotate(-14deg); }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift, 14px), 240px) rotate(var(--rot, 210deg)); }
+}
+.leaf.animate { animation: leafFall 2.3s var(--ease-zen) forwards; }
+
+/* ===== TAROT CARD ===== */
+.tarot-card {
+  width: 220px; height: 350px;
+  perspective: 1000px; cursor: pointer;
+  animation: cardFloat 6s ease-in-out infinite;
+  position: relative; z-index: 5;
+}
+.tarot-card.no-float { animation: none; }
+.tarot-card.shaking { animation: zenShake 0.5s ease-in-out; }
+
+.card-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 1.1s var(--ease-settle);
+}
+.card-inner.flipped { transform: rotateY(180deg); }
+
+.card-back, .card-front {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius-3);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.card-front { transform: rotateY(180deg); }
+
+.card-back-pattern {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, var(--surface), var(--pebble-lightest));
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.ripple-ring { position: absolute; border: 1.5px solid var(--pebble-light); border-radius: 50%; animation: idlePulse 7s ease-in-out infinite; }
+.ripple-ring.r1 { width: 56px; height: 56px; }
+.ripple-ring.r2 { width: 100px; height: 100px; animation-delay: -2.3s; }
+.ripple-ring.r3 { width: 144px; height: 144px; animation-delay: -4.6s; }
+@keyframes idlePulse { 0%, 100% { opacity: 0.15; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.05); } }
+.card-back-border { position: absolute; inset: 0; border: 1px solid var(--line); border-radius: inherit; }
+
+/* Card front content */
+.card-front-img { width: 100%; height: 100%; object-fit: cover; }
+.card-front-gradient {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 180px;
+  background: linear-gradient(to bottom, transparent, rgba(35, 28, 20, 0.82));
+}
+.card-front-content { position: absolute; bottom: 16px; left: 12px; right: 12px; text-align: center; }
+.card-front-badge {
+  display: inline-block; padding: 4px 10px; border-radius: var(--radius-full);
+  background: rgba(193, 105, 63, 0.85); border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff; font-size: 11px; font-weight: 700;
+}
+.card-front-name {
+  font-family: var(--font-serif); font-weight: 600; font-style: italic; font-size: 17px; line-height: 1.25;
+  color: #fff; margin-top: 8px;
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.card-front-info { display: flex; align-items: center; justify-content: center; gap: 10px; color: rgba(255, 255, 255, 0.8); font-size: 12px; margin-top: 8px; }
+.card-front-info .stone.empty path { stroke: rgba(255, 255, 255, 0.5); fill: transparent; }
+.card-front-border { position: absolute; inset: 0; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: var(--radius-3); pointer-events: none; }
+
+/* ===== STATUS & BUTTONS ===== */
+.status-text {
+  text-align: center; color: var(--oak); font-family: var(--font-serif); font-style: italic; font-weight: 600;
+  font-size: 15px; margin-top: 25px;
+}
+
+.action-buttons {
+  display: flex; justify-content: center; gap: 12px; margin-top: 25px;
+  opacity: 0; transition: opacity var(--dur-slow) var(--ease-zen); pointer-events: none;
+}
+.action-buttons.visible { opacity: 1; pointer-events: auto; }
+.action-buttons .btn-outline-zen,
+.action-buttons .btn-primary-zen { width: auto; }
+.action-buttons .material-symbols-outlined { font-size: 18px; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(-6px); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes zenShake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  20% { transform: translate(2px, -1px) rotate(0.015rad); }
+  40% { transform: translate(-2px, 1px) rotate(-0.015rad); }
+  60% { transform: translate(1px, -1px) rotate(0.01rad); }
+  80% { transform: translate(-1px, 0) rotate(-0.008rad); }
+}

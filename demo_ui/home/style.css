@@ -1,0 +1,5 @@
+/* Home — chỉ còn phần riêng của trang này.
+   Token màu/typography/spacing và các component (nav, chip, card, empty-state...)
+   đã chuyển vào ../assets/tokens.css và ../assets/components.css */
+
+.app-heading { margin-bottom: 2px; }

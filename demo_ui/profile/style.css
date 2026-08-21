@@ -1,0 +1,53 @@
+/* Profile — chỉ còn phần riêng của trang này. */
+
+.profile-heading { font-family: var(--font-serif); font-weight: 600; font-style: italic; font-size: 28px; color: var(--oak); margin-bottom: 5px; }
+
+/* Cloud Sync */
+.sync-status-icon {
+  width: 50px; height: 50px; border-radius: var(--radius-pebble); background: var(--surface-soft);
+  display: flex; align-items: center; justify-content: center;
+}
+.sync-title { font-weight: 700; color: var(--oak); font-size: 16px; }
+.sync-desc { font-size: 13px; color: var(--pebble); }
+
+.btn-outline-profile, .btn-accent-profile {
+  border-radius: var(--radius-2); padding: 10px 15px; font-weight: 600; font-size: 13px;
+  display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+  width: 100%; transition: all var(--dur-fast) var(--ease-zen);
+}
+.btn-outline-profile { background: var(--surface-soft); border: 1px solid var(--line); color: var(--oak); }
+.btn-outline-profile:hover { background: var(--bg-deep); }
+.btn-accent-profile { background: var(--terracotta-soft); border: 1px solid transparent; color: var(--terracotta-deep); }
+.btn-accent-profile:hover { filter: brightness(0.97); }
+
+/* Category Item */
+.add-cat-btn {
+  background: var(--terracotta-soft); color: var(--terracotta-deep); border-radius: var(--radius-full);
+  padding: 6px 12px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 4px; cursor: pointer;
+}
+.cat-item {
+  background: var(--surface); border-radius: var(--radius-2); padding: 15px 20px;
+  margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+  border: 1px solid var(--line);
+}
+.cat-name { font-weight: 600; font-size: 16px; color: var(--oak); margin-left: 10px; }
+.cat-badge { background: var(--pebble-lightest); padding: 4px 8px; border-radius: var(--radius-full); font-size: 11px; color: var(--pebble); }
+.cat-delete {
+  width: 28px; height: 28px; border-radius: var(--radius-pebble); background: var(--danger-soft);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.cat-delete .material-symbols-outlined { font-size: 16px; color: var(--danger); }
+
+/* Add Dialog */
+.add-dialog {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.94);
+  z-index: 201; width: 90%; max-width: 380px; opacity: 0; pointer-events: none;
+  transition: all var(--dur-med) var(--ease-settle);
+}
+.add-dialog.active { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+.ceramic-dialog {
+  background: var(--surface); border-radius: var(--radius-3); padding: 24px;
+  border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+}
+.dialog-title { font-family: var(--font-serif); font-size: 20px; font-weight: 600; color: var(--oak); text-align: center; margin-bottom: 20px; }
+.dialog-label { font-size: 14px; font-weight: 600; color: var(--oak); margin-bottom: 8px; }

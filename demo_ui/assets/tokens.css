@@ -1,0 +1,123 @@
+/* =========================================================
+   HƯƠNG VỊ APP — Wabi-Sabi Zen design tokens
+   Mộc mạc, bất đối xứng hữu cơ, chuyển động chậm như nước/khói.
+   ========================================================= */
+
+:root {
+  /* ---- Color: đất nung / matcha / đá cuội / gỗ sồi / ngà ---- */
+  --ink: #3A332B;
+  --oak: #6B5541;
+  --oak-soft: #8A7360;
+  --pebble: #8C8579;
+  --pebble-light: #D8D2C6;
+  --pebble-lightest: #EDE8DE;
+
+  --terracotta: #C1693F;
+  --terracotta-soft: #E3B08C;
+  --terracotta-deep: #A6512C;
+
+  --matcha: #7C8B6F;
+  --matcha-soft: #C7D0BB;
+  --matcha-deep: #5F6E53;
+
+  --bg: #F4EFE6;
+  --bg-deep: #EAE2D3;
+  --surface: #FBF8F2;
+  --surface-soft: #F6F1E8;
+
+  --line: rgba(107, 85, 65, 0.14);
+  --shadow-rgb: 107, 85, 65;
+
+  --danger: #B4523A;
+  --danger-soft: #EFD9CE;
+
+  /* ---- Typography ---- */
+  --font-serif: 'Spectral', 'Noto Serif', serif;
+  --font-sans: 'Karla', 'Noto Sans', sans-serif;
+
+  /* ---- Radius: không bo góc hoàn hảo, dùng hình hữu cơ ---- */
+  --radius-1: 32px 14px 30px 16px;
+  --radius-2: 16px 30px 14px 32px;
+  --radius-3: 26px 26px 40px 26px;
+  --radius-pebble: 61% 39% 42% 58% / 55% 45% 55% 45%;
+  --radius-soft: 20px;
+  --radius-full: 999px;
+
+  /* ---- Shadow: mềm, tint theo màu nền ấm ---- */
+  --shadow-sm: 0 2px 10px rgba(var(--shadow-rgb), 0.08);
+  --shadow-md: 0 14px 34px rgba(var(--shadow-rgb), 0.10), 0 2px 8px rgba(var(--shadow-rgb), 0.06);
+  --shadow-lg: 0 24px 50px rgba(var(--shadow-rgb), 0.14);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  /* ---- Motion: chậm, êm, như nước/khói ---- */
+  --ease-zen: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 260ms;
+  --dur-med: 520ms;
+  --dur-slow: 900ms;
+  --dur-drift: 18s;
+}
+
+/* ---- Reset & base ---- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+}
+
+a { color: inherit; }
+
+::selection { background: var(--terracotta-soft); color: var(--ink); }
+
+/* ---- Icon defaults: Material Symbols Outlined, nét mảnh ---- */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* ---- Grain overlay: kết cấu giấy/gốm rất nhẹ, cố định, không ảnh hưởng hiệu năng cuộn ---- */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Shared keyframes ---- */
+@keyframes zenDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(14px, -18px) scale(1.03); }
+}
+
+@keyframes zenRiseIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zenFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.zen-rise-in { animation: zenRiseIn var(--dur-slow) var(--ease-settle) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

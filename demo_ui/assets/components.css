@@ -1,0 +1,208 @@
+/* =========================================================
+   HƯƠNG VỊ APP — shared components (Wabi-Sabi Zen)
+   Dùng chung cho cả 6 màn hình. Yêu cầu tokens.css load trước.
+   ========================================================= */
+
+/* ---- App shell & drifting background ---- */
+.app-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 18%, var(--bg-deep) 0%, transparent 46%),
+    radial-gradient(circle at 88% 78%, var(--matcha-soft) 0%, transparent 42%),
+    linear-gradient(160deg, var(--bg), var(--surface-soft));
+}
+.drift {
+  position: absolute;
+  border-radius: var(--radius-pebble);
+  filter: blur(70px);
+  opacity: 0.32;
+  animation: zenDrift var(--dur-drift) ease-in-out infinite;
+}
+.drift-1 { width: 340px; height: 340px; background: var(--terracotta-soft); top: -70px; right: -90px; }
+.drift-2 { width: 280px; height: 280px; background: var(--matcha-soft); bottom: 12%; left: -110px; animation-delay: -6s; }
+.drift-3 { width: 220px; height: 220px; background: var(--pebble-light); top: 42%; right: -70px; animation-delay: -12s; }
+
+.app-container { position: relative; z-index: 1; max-width: 430px; margin: 0 auto; height: 100vh; }
+.content-scroll { height: 100vh; overflow-y: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.content-scroll::-webkit-scrollbar { display: none; }
+
+/* ---- Typography helpers ---- */
+.app-heading { font-family: var(--font-serif); font-weight: 600; font-style: italic; font-size: 26px; color: var(--oak); line-height: 1.3; }
+.app-subtitle { font-size: 14px; color: var(--pebble); margin-top: 2px; }
+.section-title { font-family: var(--font-serif); font-weight: 600; font-size: 18px; color: var(--oak); }
+
+/* ---- Header row (back + title), dùng ở add_recipe ---- */
+.header-row { display: flex; align-items: center; padding: 15px 24px; }
+.header-title { flex: 1; text-align: center; font-family: var(--font-serif); font-weight: 600; font-size: 20px; color: var(--oak); margin: 0; }
+
+/* ---- Generic icon button ---- */
+.icon-btn {
+  width: 40px; height: 40px; border-radius: var(--radius-pebble);
+  background: var(--surface); border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-zen), background var(--dur-fast) var(--ease-zen);
+}
+.icon-btn:hover { background: var(--surface-soft); transform: translateY(-1px); }
+.icon-btn:active { transform: scale(0.95); }
+.icon-btn .material-symbols-outlined { color: var(--oak); font-size: 20px; }
+.icon-btn.on-image { background: rgba(251, 248, 242, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.icon-btn.danger { background: var(--danger-soft); border-color: transparent; }
+.icon-btn.danger .material-symbols-outlined { color: var(--danger); }
+
+/* ---- Search bar ---- */
+.search-bar {
+  display: flex; align-items: center; height: 50px;
+  background: var(--surface); border-radius: var(--radius-2);
+  border: 1px solid var(--line); padding: 0 18px; gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.search-icon { color: var(--terracotta); font-size: 20px; }
+.search-input { flex: 1; border: none; background: none; outline: none; font-family: var(--font-sans); font-size: 14px; color: var(--ink); }
+.search-input::placeholder { color: var(--pebble); }
+
+/* ---- Category chip scroller ---- */
+.category-scroll { display: flex; overflow-x: auto; padding: 10px 4px; gap: 10px; scrollbar-width: none; }
+.category-scroll::-webkit-scrollbar { display: none; }
+.category-chip {
+  display: flex; align-items: center; padding: 10px 15px; border-radius: var(--radius-full);
+  background: var(--surface); border: 1px solid var(--line);
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  transition: all var(--dur-fast) var(--ease-zen);
+}
+.category-chip.active { background: var(--terracotta-soft); border-color: transparent; padding: 10px 20px; box-shadow: var(--shadow-sm); }
+.category-chip .chip-emoji { font-size: 15px; }
+.category-chip .chip-label {
+  max-width: 0; overflow: hidden; opacity: 0; margin-left: 0;
+  transition: all var(--dur-fast) var(--ease-zen);
+  font-weight: 600; font-size: 13px; color: var(--oak);
+}
+.category-chip.active .chip-label { max-width: 120px; opacity: 1; margin-left: 6px; }
+
+/* ---- Ceramic card (thay glass-card) ---- */
+.ceramic-card {
+  background: var(--surface);
+  border-radius: var(--radius-1);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  padding: 16px;
+  margin-bottom: 18px;
+  cursor: pointer;
+  transition: transform var(--dur-med) var(--ease-settle), box-shadow var(--dur-med) var(--ease-settle);
+}
+.ceramic-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.ceramic-card:active { transform: scale(0.985); }
+
+.recipe-img-wrapper { position: relative; border-radius: var(--radius-2); overflow: hidden; }
+.recipe-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.recipe-img-placeholder { width: 100%; height: 180px; background: var(--pebble-lightest); display: flex; align-items: center; justify-content: center; }
+.recipe-img-placeholder .material-symbols-outlined { font-size: 50px; color: var(--pebble); }
+
+.bookmark-badge {
+  position: absolute; top: 12px; right: 12px; width: 36px; height: 36px;
+  background: var(--terracotta); border-radius: var(--radius-pebble);
+  display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);
+}
+.bookmark-badge .material-symbols-outlined { color: #fff; font-size: 20px; }
+
+.recipe-name { font-family: var(--font-serif); font-weight: 600; font-size: 20px; color: var(--oak); margin-top: 14px; }
+.recipe-info { display: flex; align-items: center; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+.recipe-info-item { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--pebble); }
+.recipe-info-item .material-symbols-outlined { font-size: 14px; }
+.recipe-info-item .icon-accent { color: var(--terracotta); }
+.recipe-info-separator { width: 15px; }
+
+/* ---- Empty state ---- */
+.empty-state { text-align: center; padding-top: 60px; }
+.empty-state .material-symbols-outlined { font-size: 64px; color: var(--pebble-light); }
+.empty-state p { margin-top: 16px; font-size: 16px; color: var(--pebble); white-space: pre-line; }
+
+/* ---- Bottom navigation ---- */
+.bottom-nav-wrapper { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; padding: 0 24px 20px; }
+.bottom-nav {
+  max-width: 430px; margin: 0 auto; height: 70px;
+  background: var(--surface); border-radius: var(--radius-3);
+  border: 1px solid var(--line); box-shadow: var(--shadow-md);
+  display: flex; align-items: center;
+}
+.nav-half { flex: 1; display: flex; justify-content: space-evenly; align-items: center; }
+.nav-item { display: flex; align-items: center; justify-content: center; padding: 10px; text-decoration: none; transition: all var(--dur-fast) var(--ease-zen); }
+.nav-item .material-symbols-outlined { font-size: 24px; color: var(--pebble); transition: all var(--dur-fast) var(--ease-zen); }
+.nav-item.active .material-symbols-outlined {
+  font-size: 27px; color: var(--terracotta);
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.nav-add-btn {
+  width: 52px; height: 52px; border-radius: var(--radius-pebble);
+  background: var(--terracotta);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-md); text-decoration: none; flex-shrink: 0;
+  transition: transform var(--dur-fast) var(--ease-zen);
+}
+.nav-add-btn:hover { transform: scale(1.06) rotate(-4deg); }
+.nav-add-btn:active { transform: scale(0.95); }
+.nav-add-btn .material-symbols-outlined { color: #fff; font-size: 26px; }
+
+/* ---- Buttons ---- */
+.btn-primary-zen {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 15px 22px; border: none; border-radius: var(--radius-1);
+  background: var(--terracotta); color: #fff; font-weight: 600; font-size: 15px;
+  cursor: pointer; box-shadow: var(--shadow-md); font-family: var(--font-sans);
+  transition: all var(--dur-med) var(--ease-settle);
+}
+.btn-primary-zen:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.btn-primary-zen:active { transform: scale(0.97); }
+.btn-primary-zen:disabled { opacity: 0.6; cursor: default; transform: none; }
+
+.btn-outline-zen {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 20px; border-radius: var(--radius-2);
+  border: 1px solid var(--line); background: var(--surface); color: var(--oak);
+  font-weight: 600; font-size: 14px; cursor: pointer; font-family: var(--font-sans);
+  transition: all var(--dur-fast) var(--ease-zen);
+}
+.btn-outline-zen:hover { background: var(--surface-soft); transform: translateY(-1px); }
+
+/* ---- Toast ---- */
+.toast-container { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 24px; pointer-events: none; }
+.app-toast {
+  max-width: 430px; margin: 0 auto; padding: 14px 20px; border-radius: var(--radius-2);
+  display: flex; align-items: center; gap: 12px; color: #fff; font-weight: 600; font-size: 14px;
+  animation: toastSettle var(--dur-med) var(--ease-settle); pointer-events: auto; cursor: pointer;
+  box-shadow: var(--shadow-lg);
+}
+.app-toast.success { background: var(--matcha-deep); }
+.app-toast.error { background: var(--danger); }
+@keyframes toastSettle { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---- Dialog / bottom sheet overlay (nền mờ dùng chung) ---- */
+.sheet-overlay, .dialog-overlay {
+  position: fixed; inset: 0; background: rgba(58, 51, 43, 0.35); z-index: 200;
+  opacity: 0; pointer-events: none; transition: opacity var(--dur-med) var(--ease-zen);
+}
+.sheet-overlay.active, .dialog-overlay.active { opacity: 1; pointer-events: auto; }
+
+/* ---- Form field ---- */
+.zen-field { background: var(--surface); border-radius: var(--radius-soft); border: 1px solid var(--line); overflow: hidden; transition: border-color var(--dur-fast) var(--ease-zen); }
+.zen-field:focus-within { border-color: var(--terracotta-soft); }
+.zen-input { width: 100%; border: none; background: none; outline: none; padding: 15px 20px; font-family: var(--font-sans); font-size: 14px; color: var(--ink); resize: none; }
+.zen-input::placeholder { color: var(--pebble); }
+
+/* ---- Bootstrap modal content dùng chung (dialog xác nhận) ---- */
+.zen-modal-content { border-radius: var(--radius-3); background: var(--surface); }
+.zen-modal-content h5 { color: var(--oak); font-weight: 700; font-family: var(--font-serif); }
+.zen-modal-content p { color: var(--pebble); font-size: 14px; }
+
+/* ---- Stone rating (cairn) — thay ngôi sao ---- */
+.stone-rating { display: inline-flex; align-items: center; gap: 5px; }
+.stone-rating .stone { width: 15px; height: 13px; transition: transform var(--dur-fast) var(--ease-zen); flex-shrink: 0; }
+.stone-rating.interactive .stone { cursor: pointer; }
+.stone-rating.interactive .stone:hover { transform: translateY(-3px); }
+.stone-rating.lg .stone { width: 30px; height: 26px; }
+.stone.filled path { fill: var(--terracotta); }
+.stone.empty path { fill: var(--pebble-lightest); stroke: var(--pebble-light); stroke-width: 5px; }
+.rating-empty-label { font-size: 12px; color: var(--pebble); }

@@ -1,0 +1,12 @@
+/* Favorites — placeholder, chỉ còn phần riêng của trang này. */
+
+.app-container { display: flex; align-items: center; justify-content: center; }
+
+.placeholder-container {
+  text-align: center; padding: 34px 30px;
+  background: var(--surface); border-radius: var(--radius-3);
+  border: 1px solid var(--line); box-shadow: var(--shadow-md);
+}
+.placeholder-icon { font-size: 56px; color: var(--pebble-light); margin-bottom: 10px; }
+.placeholder-title { font-family: var(--font-serif); font-weight: 600; color: var(--oak); font-size: 22px; }
+.placeholder-desc { color: var(--pebble); margin-top: 4px; }
