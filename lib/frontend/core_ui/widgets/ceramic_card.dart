@@ -19,7 +19,8 @@ class CeramicCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hasImage = File(recipe.imagePath).existsSync();
+    // Kiểm tra đường dẫn trên RAM (O(1), 0ms) thay vì gọi existsSync() chặn UI Thread
+    final hasImagePath = recipe.imagePath.trim().isNotEmpty;
 
     return GestureDetector(
       onTap: onTap,
@@ -55,19 +56,16 @@ class CeramicCard extends StatelessWidget {
                     bottomRight: Radius.circular(14),
                     bottomLeft: Radius.circular(32),
                   ),
-                  child: hasImage
+                  child: hasImagePath
                       ? Image.file(
                           File(recipe.imagePath),
                           width: double.infinity,
                           height: 180,
                           fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                            _buildImagePlaceholder(),
                         )
-                      : Container(
-                          width: double.infinity,
-                          height: 180,
-                          color: AppTheme.pebbleLightest,
-                          child: const Icon(Symbols.broken_image, size: 50, color: AppTheme.pebble),
-                        ),
+                      : _buildImagePlaceholder(),
                 ),
                 Positioned(
                   top: 12,
@@ -122,6 +120,15 @@ class CeramicCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildImagePlaceholder() {
+    return Container(
+      width: double.infinity,
+      height: 180,
+      color: AppTheme.pebbleLightest,
+      child: const Icon(Symbols.broken_image, size: 50, color: AppTheme.pebble),
     );
   }
 }

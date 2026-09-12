@@ -52,56 +52,55 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
-    // Khi Splash đã dissolved (tan tan hết), chỉ trả về đúng MainScreen bên dưới
-    if (_isCompleted) {
-      return const MainScreen();
-    }
+    // Giữ nguyên Stack làm node gốc cố định để Flutter Reconciliation Engine
+    // không unmount/remount MainScreen khi Splash hoàn tất.
+    // MainScreen chỉ được mount duy nhất 1 lần, giữ nguyên state suốt phiên chạy.
+    return Stack(
+      children: [
+        // Lớp đáy: MainScreen luôn tồn tại vĩnh viễn, chỉ mount 1 lần duy nhất
+        const MainScreen(),
 
-    return Scaffold(
-      backgroundColor: AppTheme.bg,
-      body: Stack(
-        children: [
-          // Lớp đáy: MainScreen được load và chuẩn bị dữ liệu ngầm từ bên dưới
-          const MainScreen(),
-
-          // Lớp phủ Splash Screen: Từ từ mờ đi theo thiết kế Wabi-Sabi Zen
+        // Lớp phủ Splash Screen: Gỡ bỏ hoàn toàn khỏi cây widget khi đã dissolved
+        if (!_isCompleted)
           IgnorePointer(
             ignoring: _isFadingOut, // Cho phép chạm qua MainScreen ngay khi bắt đầu mờ
             child: AnimatedOpacity(
               opacity: _isFadingOut ? 0.0 : 1.0,
               duration: const Duration(milliseconds: 1000),
               curve: Curves.easeInOut,
-              child: AppBackground(
-                isActive: true,
-                child: Center(
-                  child: SizedBox(
-                    width: 320,
-                    height: 320,
-                    child: Lottie.asset(
-                      'assets/animations/cat_paws.json',
-                      controller: _lottieController,
-                      fit: BoxFit.contain,
-                      onLoaded: (composition) {
-                        // Cập nhật đúng thời gian của animation
-                        _lottieController.duration = composition.duration;
-                        _lottieController.forward().whenComplete(() {
-                          // Ngay khi animation mèo chạy xong 1 vòng, bắt đầu từ từ ẩn đi
-                          _startFadeOut();
-                        });
-                      },
-                      errorBuilder: (context, error, stackTrace) {
-                        debugPrint("Lỗi tải animation Lottie: $error");
-                        Future.delayed(const Duration(milliseconds: 1200), _startFadeOut);
-                        return const SizedBox.shrink();
-                      },
+              child: Scaffold(
+                backgroundColor: AppTheme.bg,
+                body: AppBackground(
+                  isActive: true,
+                  child: Center(
+                    child: SizedBox(
+                      width: 320,
+                      height: 320,
+                      child: Lottie.asset(
+                        'assets/animations/cat_paws.json',
+                        controller: _lottieController,
+                        fit: BoxFit.contain,
+                        onLoaded: (composition) {
+                          // Cập nhật đúng thời gian của animation
+                          _lottieController.duration = composition.duration;
+                          _lottieController.forward().whenComplete(() {
+                            // Ngay khi animation mèo chạy xong 1 vòng, bắt đầu từ từ ẩn đi
+                            _startFadeOut();
+                          });
+                        },
+                        errorBuilder: (context, error, stackTrace) {
+                          debugPrint("Lỗi tải animation Lottie: $error");
+                          Future.delayed(const Duration(milliseconds: 1200), _startFadeOut);
+                          return const SizedBox.shrink();
+                        },
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
           ),
-        ],
-      ),
+      ],
     );
   }
 }

@@ -8,12 +8,12 @@ class SoftTextField extends StatefulWidget {
   final ValueChanged<String>? onChanged;
 
   const SoftTextField({
-    Key? key,
+    super.key,
     required this.hint,
     this.maxLines = 1,
     this.controller,
     this.onChanged,
-  }) : super(key: key);
+  });
 
   @override
   State<SoftTextField> createState() => _SoftTextFieldState();
@@ -67,7 +67,7 @@ class _SoftTextFieldState extends State<SoftTextField>
 
         return Container(
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.3 + (_glowAnimation.value * 0.2)),
+            color: Colors.white.withValues(alpha: 0.3 + (_glowAnimation.value * 0.2)),
             borderRadius: isMultiline
                 ? BorderRadius.circular(16)
                 : const BorderRadius.vertical(
@@ -77,7 +77,7 @@ class _SoftTextFieldState extends State<SoftTextField>
             border: Border(
               bottom: BorderSide(
                 color: Color.lerp(
-                  AppTheme.accent.withOpacity(0.3),
+                  AppTheme.accent.withValues(alpha: 0.3),
                   AppTheme.accent,
                   _glowAnimation.value,
                 )!,
@@ -85,7 +85,7 @@ class _SoftTextFieldState extends State<SoftTextField>
               ),
               top: isMultiline
                   ? BorderSide(
-                      color: AppTheme.accent.withOpacity(
+                      color: AppTheme.accent.withValues(alpha:
                         0.3 + _glowAnimation.value * 0.2,
                       ),
                       width: 1.5,
@@ -93,7 +93,7 @@ class _SoftTextFieldState extends State<SoftTextField>
                   : BorderSide.none,
               left: isMultiline
                   ? BorderSide(
-                      color: AppTheme.accent.withOpacity(
+                      color: AppTheme.accent.withValues(alpha:
                         0.3 + _glowAnimation.value * 0.2,
                       ),
                       width: 1.5,
@@ -101,7 +101,7 @@ class _SoftTextFieldState extends State<SoftTextField>
                   : BorderSide.none,
               right: isMultiline
                   ? BorderSide(
-                      color: AppTheme.accent.withOpacity(
+                      color: AppTheme.accent.withValues(alpha:
                         0.3 + _glowAnimation.value * 0.2,
                       ),
                       width: 1.5,
@@ -111,7 +111,7 @@ class _SoftTextFieldState extends State<SoftTextField>
             boxShadow: [
               if (_glowAnimation.value > 0)
                 BoxShadow(
-                  color: AppTheme.accent.withOpacity(
+                  color: AppTheme.accent.withValues(alpha:
                     _glowAnimation.value * 0.15,
                   ),
                   blurRadius: 10,
@@ -128,7 +128,7 @@ class _SoftTextFieldState extends State<SoftTextField>
             cursorColor: AppTheme.accent,
             decoration: InputDecoration(
               hintText: widget.hint,
-              hintStyle: TextStyle(color: AppTheme.bodyColor.withOpacity(0.5)),
+              hintStyle: TextStyle(color: AppTheme.bodyColor.withValues(alpha: 0.5)),
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 18,
                 vertical: 14,

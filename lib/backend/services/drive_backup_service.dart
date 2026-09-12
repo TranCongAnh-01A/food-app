@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:archive/archive_io.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:googleapis/drive/v3.dart' as drive;
@@ -33,7 +34,7 @@ class DriveBackupService {
       final account = await _googleSignIn.signIn();
       return account;
     } catch (e) {
-      print("Lỗi đăng nhập Google: \$e");
+      debugPrint("Lỗi đăng nhập Google: $e");
       return null;
     }
   }
@@ -115,7 +116,7 @@ class DriveBackupService {
       await zipFile.delete();
       return null; // null nghĩa là thành công
     } catch (e) {
-      print("Lỗi backup: $e");
+      debugPrint("Lỗi backup: $e");
       return "Lỗi API: $e";
     }
   }
@@ -165,7 +166,7 @@ class DriveBackupService {
       
       return null; // null nghĩa là thành công
     } catch (e) {
-      print("Lỗi khôi phục: $e");
+      debugPrint("Lỗi khôi phục: $e");
       return "Lỗi API: $e";
     }
   }

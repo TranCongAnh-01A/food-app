@@ -8,10 +8,10 @@ class SummonShakeWidget extends StatelessWidget {
   final Animation<double> animation;
 
   const SummonShakeWidget({
-    Key? key,
+    super.key,
     required this.child,
     required this.animation,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -41,8 +41,7 @@ class SummonShakeWidget extends StatelessWidget {
 // 2. Burst Sparkles Widget
 class BurstSparklesWidget extends StatefulWidget {
   final Animation<double> animation;
-  const BurstSparklesWidget({Key? key, required this.animation})
-    : super(key: key);
+  const BurstSparklesWidget({super.key, required this.animation});
 
   @override
   State<BurstSparklesWidget> createState() => _BurstSparklesWidgetState();
@@ -110,7 +109,7 @@ class _BurstSparklesWidgetState extends State<BurstSparklesWidget> {
                       boxShadow: [
                         BoxShadow(color: AppTheme.accent, blurRadius: 12),
                         BoxShadow(
-                          color: const Color(0xFFFF7EB3).withOpacity(0.8),
+                          color: const Color(0xFFFF7EB3).withValues(alpha: 0.8),
                           blurRadius: 20,
                         ),
                       ],
@@ -129,8 +128,7 @@ class _BurstSparklesWidgetState extends State<BurstSparklesWidget> {
 // 3. Falling Petals Widget
 class FallingPetalsWidget extends StatefulWidget {
   final AnimationController controller;
-  const FallingPetalsWidget({Key? key, required this.controller})
-    : super(key: key);
+  const FallingPetalsWidget({super.key, required this.controller});
 
   @override
   State<FallingPetalsWidget> createState() => _FallingPetalsWidgetState();
@@ -159,8 +157,9 @@ class _FallingPetalsWidgetState extends State<FallingPetalsWidget> {
     return AnimatedBuilder(
       animation: widget.controller,
       builder: (context, child) {
-        if (widget.controller.value == 0 || widget.controller.value == 1)
+        if (widget.controller.value == 0 || widget.controller.value == 1) {
           return const SizedBox.shrink();
+        }
 
         return Stack(
           clipBehavior: Clip.none,
@@ -199,7 +198,7 @@ class _FallingPetalsWidgetState extends State<FallingPetalsWidget> {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFFFF7EB3).withOpacity(0.3),
+                            color: const Color(0xFFFF7EB3).withValues(alpha: 0.3),
                             blurRadius: 8,
                           ),
                         ],
@@ -222,10 +221,10 @@ class FrontShineRevealWidget extends StatelessWidget {
   final Animation<double> animation;
 
   const FrontShineRevealWidget({
-    Key? key,
+    super.key,
     required this.child,
     required this.animation,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -236,8 +235,9 @@ class FrontShineRevealWidget extends StatelessWidget {
           child: AnimatedBuilder(
             animation: animation,
             builder: (context, _) {
-              if (animation.value == 0 || animation.value == 1)
+              if (animation.value == 0 || animation.value == 1) {
                 return const SizedBox.shrink();
+              }
 
               final dx = -1.5 + (animation.value * 4.5);
               return ClipRRect(
@@ -252,7 +252,7 @@ class FrontShineRevealWidget extends StatelessWidget {
                         gradient: LinearGradient(
                           colors: [
                             Colors.transparent,
-                            Colors.white.withOpacity(0.6),
+                             Colors.white.withValues(alpha: 0.6),
                             Colors.transparent,
                           ],
                         ),
@@ -272,7 +272,7 @@ class FrontShineRevealWidget extends StatelessWidget {
 // 5. Summon Glow Widget
 class SummonGlowWidget extends StatelessWidget {
   final Animation<double> animation;
-  const SummonGlowWidget({Key? key, required this.animation}) : super(key: key);
+  const SummonGlowWidget({super.key, required this.animation});
 
   @override
   Widget build(BuildContext context) {
@@ -289,7 +289,7 @@ class SummonGlowWidget extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  const Color(0xFFFF7EB3).withOpacity(0.5),
+                  const Color(0xFFFF7EB3).withValues(alpha: 0.5),
                   Colors.transparent,
                 ],
                 stops: const [0.0, 0.7],

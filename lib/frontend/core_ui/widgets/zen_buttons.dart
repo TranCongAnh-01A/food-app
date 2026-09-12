@@ -7,11 +7,11 @@ class BtnPrimaryZen extends StatelessWidget {
   final bool isLoading;
 
   const BtnPrimaryZen({
-    Key? key,
+    super.key,
     required this.text,
     this.onPressed,
     this.isLoading = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -66,10 +66,10 @@ class BtnOutlineZen extends StatelessWidget {
   final VoidCallback onPressed;
 
   const BtnOutlineZen({
-    Key? key,
+    super.key,
     required this.text,
     required this.onPressed,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -107,11 +107,11 @@ class IconBtn extends StatelessWidget {
   final bool isDanger;
 
   const IconBtn({
-    Key? key,
+    super.key,
     required this.icon,
     required this.onTap,
     this.isDanger = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -9,7 +9,7 @@ import '../../core_ui/widgets/soft_text_field.dart';
 import '../../core_ui/utils/app_toast.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
-  const ProfileScreen({Key? key}) : super(key: key);
+  const ProfileScreen({super.key});
 
   @override
   ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
@@ -139,7 +139,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     onPressed: () async {
                       final driveService = ref.read(driveBackupServiceProvider);
                       final user = await driveService.signIn();
-                      if (!mounted) return;
+                      if (!context.mounted) return;
                       if (user != null) {
                         setState(() {
                           _isLoggedIn = true;
@@ -313,7 +313,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );
@@ -338,11 +338,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final driveService = ref.read(driveBackupServiceProvider);
     final error = await driveService.backupData();
 
+    if (!mounted) return;
     setState(() {
       _isSyncing = false;
     });
-
-    if (!mounted) return;
 
     if (error == null) {
       AppToast.show(context, "Đã sao lưu lên Google Drive ☁️", isError: false);
@@ -376,15 +375,17 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               setState(() => _isSyncing = true);
               final driveService = ref.read(driveBackupServiceProvider);
               final error = await driveService.restoreData();
-              setState(() => _isSyncing = false);
 
               if (!mounted) return;
+              setState(() => _isSyncing = false);
+
               if (error == null) {
                 ref.read(categoriesProvider.notifier).loadCategories();
                 ref.read(recipesProvider.notifier).loadRecipes();
-
+                if (!mounted) return;
                 AppToast.show(context, "Đã khôi phục dữ liệu từ đám mây!");
               } else {
+                if (!mounted) return;
                 AppToast.show(context, error, isError: true);
               }
             },

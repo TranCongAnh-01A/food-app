@@ -14,9 +14,9 @@ class RecipeDetailScreen extends ConsumerStatefulWidget {
   final Recipe recipe;
 
   const RecipeDetailScreen({
-    Key? key,
+    super.key,
     required this.recipe,
-  }) : super(key: key);
+  });
 
   @override
   ConsumerState<RecipeDetailScreen> createState() => _RecipeDetailScreenState();
@@ -98,7 +98,8 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                   background: Stack(
                     fit: StackFit.expand,
                     children: [
-                      File(currentRecipe.imagePath).existsSync()
+                      // Kiểm tra đường dẫn trên RAM (O(1)) thay vì gọi existsSync() chặn UI Thread
+                      currentRecipe.imagePath.trim().isNotEmpty
                         ? Image.file(
                             File(currentRecipe.imagePath),
                             fit: BoxFit.cover,
@@ -182,7 +183,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                                       Expanded(child: Text(item, style: const TextStyle(color: AppTheme.ink, fontSize: 15, height: 1.5))),
                                     ],
                                   ),
-                                )).toList(),
+                                )),
                             const SizedBox(height: 25),
                           ],
 
@@ -209,7 +210,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                                       Expanded(child: Text(entry.value, style: const TextStyle(color: AppTheme.ink, fontSize: 15, height: 1.5))),
                                     ],
                                   ),
-                                )).toList(),
+                                )),
                             const SizedBox(height: 35),
                           ],
                           

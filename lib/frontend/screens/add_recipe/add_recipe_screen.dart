@@ -12,7 +12,7 @@ import '../../core_ui/utils/app_toast.dart';
 class AddRecipeScreen extends ConsumerStatefulWidget {
   final Recipe? recipeToEdit;
   
-  const AddRecipeScreen({Key? key, this.recipeToEdit}) : super(key: key);
+  const AddRecipeScreen({super.key, this.recipeToEdit});
 
   @override
   ConsumerState<AddRecipeScreen> createState() => _AddRecipeScreenState();
@@ -301,7 +301,7 @@ class _AddRecipeScreenState extends ConsumerState<AddRecipeScreen> {
                           
                         await ref.read(recipesProvider.notifier).addRecipe(newRecipe);
                         
-                        if (!mounted) return;
+                        if (!context.mounted) return;
                         setState(() => _isSaving = false);
                         AppToast.show(context, "Đã lưu công thức thành công! 🎉");
                         Navigator.pop(context);

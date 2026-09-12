@@ -13,7 +13,7 @@ import '../../core_ui/utils/app_toast.dart';
 import '../recipe_detail/recipe_detail_screen.dart';
 
 class RandomizerScreen extends ConsumerStatefulWidget {
-  const RandomizerScreen({Key? key}) : super(key: key);
+  const RandomizerScreen({super.key});
 
   @override
   ConsumerState<RandomizerScreen> createState() => _RandomizerScreenState();

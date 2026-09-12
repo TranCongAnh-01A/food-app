@@ -1,30 +1,34 @@
-// This is a basic Flutter widget test.
+// Smoke Test chuẩn hóa cho Hương Vị App
+// Kiểm tra ứng dụng có thể khởi tạo thành công mà không ném ra ngoại lệ nào.
 //
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// Lưu ý: SplashScreen sử dụng Lottie animation (chạy liên tục) và Future.delayed
+// (6s timeout), nên KHÔNG thể dùng pumpAndSettle (nó sẽ timeout do animation
+// không bao giờ "settle"). Thay vào đó, ta pump từng khoảng thời gian cụ thể
+// để cho toàn bộ timer/animation hoàn tất.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:food_app/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Hương Vị App khởi tạo thành công - Smoke Test', (WidgetTester tester) async {
+    // Bọc MyApp trong ProviderScope vì ứng dụng sử dụng Riverpod
+    await tester.pumpWidget(
+      const ProviderScope(child: MyApp()),
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    // Frame đầu tiên: SplashScreen đang hiển thị
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Kiểm tra rằng MaterialApp đã khởi tạo thành công
+    expect(find.byType(MaterialApp), findsOneWidget);
+
+    // Pump qua splash timeout (6s) + fade out (1s) để SplashScreen hoàn tất
+    // và giải phóng toàn bộ Future.delayed / AnimationController
+    await tester.pump(const Duration(seconds: 7));
+
+    // Pump thêm 1 frame cuối cùng để cây widget ổn định
+    await tester.pump(const Duration(milliseconds: 500));
   });
 }
